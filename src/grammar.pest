@@ -1,0 +1,9 @@
+document = { SOI ~ content ~ EOI }
+
+tag = { "[" ~ tag_name ~ attr? ~ "]" ~ content ~ "[/" ~ tag_name ~ "]" }
+tag_name = @{ ASCII_ALPHA+ }
+attr = { "=" ~ attr_value }
+attr_value = @{ (!("[" | "]") ~ ANY)+ }
+
+content = { (tag | text)* }
+text = @{ (!"[" ~ ANY)+ }
