@@ -94,6 +94,7 @@ fn display_credits() {
     println!("    pest - PEG parser generator");
     println!("    pest_derive - Pest derive macros");
     println!("    thiserror - Error handling");
+    println!("    anyhow - Error handling in tests");
     println!("    clap - Command line argument parser");
     println!();
     println!("Repository: https://github.com/denisonus/bbcode_parser_with_validation");
