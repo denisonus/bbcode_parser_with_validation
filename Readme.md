@@ -6,6 +6,42 @@ A basic BBCode parser with tag validation
 
 Parses BBCode markup language (used in forums and CMS) with validation ensuring all opening and closing tags are properly matched and nested.
 
+## Supported BBCode Tags
+
+### Tag Types
+
+**Supported:**
+- **Simple tags**: `[b]bold[/b]`, `[i]italic[/i]`, `[u]underline[/u]`, etc.
+- **Tags with attributes**: `[url=https://example.com]link[/url]`, `[color=#FF0000]red text[/color]`
+- **Nested tags**: `[b][i]bold italic[/i][/b]`
+
+**Not Supported:**
+- **Named attributes**: `[style color=#FF00FF]Text[/style]` - not supported, only `[tagname=value]` format works
+
+## Usage
+
+### Running the CLI
+
+* Parse a BBCode file
+    ```bash
+    bbcode-parser parse <path_to_file>
+    ```
+
+* Parse with parse tree output
+    ```bash
+    bbcode-parser parse <path_to_file> --tree
+    ```
+
+* Show help information
+    ```bash
+    bbcode-parser help
+    ```
+
+* Show credits and license
+    ```bash
+    bbcode-parser credits
+    ```
+
 ## How the Parsing Works
 
 The parsing process uses the **Pest** parsing library with a custom PEG (Parsing Expression Grammar) defined in `grammar.pest`. The parser starts with syntax parsing to build a syntax tree and then uses validation function:
