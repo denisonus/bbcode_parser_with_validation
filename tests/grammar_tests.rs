@@ -12,7 +12,10 @@ fn test_valid_simple_tag() {
 #[test]
 fn test_valid_tag_with_attribute() {
     let result = Grammar::parse(Rule::tag, "[url=https://example.com]Link[/url]");
-    assert!(result.is_ok(), "Tag with attribute should parse successfully");
+    assert!(
+        result.is_ok(),
+        "Tag with attribute should parse successfully"
+    );
 }
 
 #[test]
@@ -30,25 +33,37 @@ fn test_valid_nested_tags() {
 #[test]
 fn test_valid_multiple_tags_in_content() {
     let result = Grammar::parse(Rule::content, "[b]bold[/b] and [i]italic[/i]");
-    assert!(result.is_ok(), "Multiple tags in content should parse successfully");
+    assert!(
+        result.is_ok(),
+        "Multiple tags in content should parse successfully"
+    );
 }
 
 #[test]
 fn test_valid_document_with_text_and_tags() {
     let result = Grammar::parse(Rule::document, "Hello [b]bold[/b] world");
-    assert!(result.is_ok(), "Document with mixed text and tags should parse successfully");
+    assert!(
+        result.is_ok(),
+        "Document with mixed text and tags should parse successfully"
+    );
 }
 
 #[test]
 fn test_valid_document_with_only_text() {
     let result = Grammar::parse(Rule::document, "Just plain text");
-    assert!(result.is_ok(), "Document with only text should parse successfully");
+    assert!(
+        result.is_ok(),
+        "Document with only text should parse successfully"
+    );
 }
 
 #[test]
 fn test_valid_document_with_only_tags() {
     let result = Grammar::parse(Rule::document, "[b]Hello[/b]");
-    assert!(result.is_ok(), "Document with only tags should parse successfully");
+    assert!(
+        result.is_ok(),
+        "Document with only tags should parse successfully"
+    );
 }
 
 #[test]
@@ -60,7 +75,10 @@ fn test_valid_text_without_tags() {
 #[test]
 fn test_valid_attribute_with_special_chars() {
     let result = Grammar::parse(Rule::tag, "[color=#FF0000]Red[/color]");
-    assert!(result.is_ok(), "Attribute with special chars should parse successfully");
+    assert!(
+        result.is_ok(),
+        "Attribute with special chars should parse successfully"
+    );
 }
 
 #[test]
@@ -78,19 +96,28 @@ fn test_valid_attr_simple() {
 #[test]
 fn test_valid_attr_with_url() {
     let result = Grammar::parse(Rule::attr, "=https://example.com");
-    assert!(result.is_ok(), "Attribute with URL should parse successfully");
+    assert!(
+        result.is_ok(),
+        "Attribute with URL should parse successfully"
+    );
 }
 
 #[test]
 fn test_valid_attr_value_alphanumeric() {
     let result = Grammar::parse(Rule::attr_value, "value123");
-    assert!(result.is_ok(), "Alphanumeric attribute value should parse successfully");
+    assert!(
+        result.is_ok(),
+        "Alphanumeric attribute value should parse successfully"
+    );
 }
 
 #[test]
 fn test_valid_attr_value_with_special_chars() {
     let result = Grammar::parse(Rule::attr_value, "https://example.com/path?query=value");
-    assert!(result.is_ok(), "Attribute value with special chars should parse successfully");
+    assert!(
+        result.is_ok(),
+        "Attribute value with special chars should parse successfully"
+    );
 }
 
 #[test]
@@ -102,7 +129,10 @@ fn test_valid_content_empty() {
 #[test]
 fn test_valid_content_mixed() {
     let result = Grammar::parse(Rule::content, "Text before [b]bold[/b] text after");
-    assert!(result.is_ok(), "Content with mixed text and tags should parse successfully");
+    assert!(
+        result.is_ok(),
+        "Content with mixed text and tags should parse successfully"
+    );
 }
 
 // Invalid syntax tests
@@ -128,19 +158,28 @@ fn test_invalid_tag_name_with_numbers() {
 #[test]
 fn test_invalid_tag_name_with_special_chars() {
     let result = Grammar::parse(Rule::tag_name, "-");
-    assert!(result.is_err(), "Tag name with only special chars should fail");
+    assert!(
+        result.is_err(),
+        "Tag name with only special chars should fail"
+    );
 }
 
 #[test]
 fn test_invalid_full_tag_with_numbers_in_name() {
     let result = Grammar::parse(Rule::tag, "[tag123]text[/tag123]");
-    assert!(result.is_err(), "Full tag with numbers in tag name should fail");
+    assert!(
+        result.is_err(),
+        "Full tag with numbers in tag name should fail"
+    );
 }
 
 #[test]
 fn test_invalid_full_tag_with_special_chars_in_name() {
     let result = Grammar::parse(Rule::tag, "[tag-name]text[/tag-name]");
-    assert!(result.is_err(), "Full tag with special chars in tag name should fail");
+    assert!(
+        result.is_err(),
+        "Full tag with special chars in tag name should fail"
+    );
 }
 
 #[test]
@@ -170,7 +209,10 @@ fn test_invalid_attr_without_equals() {
 #[test]
 fn test_invalid_attr_value_starts_with_bracket() {
     let result = Grammar::parse(Rule::attr_value, "[value");
-    assert!(result.is_err(), "Attribute value starting with '[' should fail");
+    assert!(
+        result.is_err(),
+        "Attribute value starting with '[' should fail"
+    );
 }
 
 // Matching tags validation
@@ -188,7 +230,10 @@ fn test_matching_tags_with_attribute() {
     let result = Grammar::parse(Rule::tag, "[url=test.com]link[/url]");
     assert!(result.is_ok());
     let pair = result.unwrap().next().unwrap();
-    assert!(validate_matching_tags(&pair).is_ok(), "Tags with attribute should match");
+    assert!(
+        validate_matching_tags(&pair).is_ok(),
+        "Tags with attribute should match"
+    );
 }
 
 #[test]
@@ -196,7 +241,10 @@ fn test_matching_tags_nested() {
     let result = Grammar::parse(Rule::tag, "[b][i]text[/i][/b]");
     assert!(result.is_ok());
     let pair = result.unwrap().next().unwrap();
-    assert!(validate_matching_tags(&pair).is_ok(), "Nested matching tags should validate");
+    assert!(
+        validate_matching_tags(&pair).is_ok(),
+        "Nested matching tags should validate"
+    );
 }
 
 #[test]
@@ -204,7 +252,10 @@ fn test_matching_tags_deeply_nested() {
     let result = Grammar::parse(Rule::tag, "[a][b][c]text[/c][/b][/a]");
     assert!(result.is_ok());
     let pair = result.unwrap().next().unwrap();
-    assert!(validate_matching_tags(&pair).is_ok(), "Deeply nested matching tags should validate");
+    assert!(
+        validate_matching_tags(&pair).is_ok(),
+        "Deeply nested matching tags should validate"
+    );
 }
 
 #[test]
@@ -212,7 +263,10 @@ fn test_matching_tags_multiple_in_content() {
     let result = Grammar::parse(Rule::tag, "[div][b]bold[/b] and [i]italic[/i][/div]");
     assert!(result.is_ok());
     let pair = result.unwrap().next().unwrap();
-    assert!(validate_matching_tags(&pair).is_ok(), "Multiple nested tags should all match");
+    assert!(
+        validate_matching_tags(&pair).is_ok(),
+        "Multiple nested tags should all match"
+    );
 }
 
 // Mismatched tags validation
@@ -224,40 +278,50 @@ fn test_mismatched_tags_simple() {
         .next()
         .unwrap();
     let validation = validate_matching_tags(&pair);
-    assert!(validation.is_err(), "Mismatched tags 'b' and 'i' should fail validation");
+    assert!(
+        validation.is_err(),
+        "Mismatched tags 'b' and 'i' should fail validation"
+    );
 }
 
 #[test]
 fn test_mismatched_tags_case_sensitive() {
     let result = Grammar::parse(Rule::tag, "[b]text[/B]");
-    
+
     if result.is_ok() {
         let pair = result.unwrap().next().unwrap();
         let validation = validate_matching_tags(&pair);
-        assert!(validation.is_err(), "Case-sensitive tags 'b' and 'B' should fail validation");
+        assert!(
+            validation.is_err(),
+            "Case-sensitive tags 'b' and 'B' should fail validation"
+        );
     }
 }
 
 #[test]
 fn test_mismatched_nested_tags() {
     let result = Grammar::parse(Rule::tag, "[b][i]text[/b][/i]");
-    
+
     if result.is_ok() {
         let pair = result.unwrap().next().unwrap();
         let validation = validate_matching_tags(&pair);
-        assert!(validation.is_err(), "Incorrectly nested tags should fail validation");
+        assert!(
+            validation.is_err(),
+            "Incorrectly nested tags should fail validation"
+        );
     }
 }
 
 #[test]
 fn test_mismatched_with_attribute() {
     let result = Grammar::parse(Rule::tag, "[url=test.com]link[/link]");
-    
+
     if result.is_ok() {
         let pair = result.unwrap().next().unwrap();
         let validation = validate_matching_tags(&pair);
-        assert!(validation.is_err(), "Mismatched 'url' and 'link' should fail validation");
+        assert!(
+            validation.is_err(),
+            "Mismatched 'url' and 'link' should fail validation"
+        );
     }
 }
-
-

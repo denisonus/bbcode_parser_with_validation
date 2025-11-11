@@ -1,6 +1,6 @@
+use bbcode_parser_with_validation::*;
 use clap::{Parser, Subcommand};
 use pest::Parser as PestParser;
-use bbcode_parser_with_validation::*;
 use std::fs;
 use std::process;
 
@@ -21,7 +21,7 @@ enum Commands {
         /// Path to the BBCode file to parse
         #[arg(value_name = "FILE")]
         file: String,
-        
+
         /// Show the parse tree
         #[arg(short, long)]
         tree: bool,
@@ -32,7 +32,7 @@ enum Commands {
 
 fn main() {
     let cli = Cli::parse();
-    
+
     match cli.command {
         Commands::Parse { file, tree } => {
             parse_file(&file, tree);
@@ -51,9 +51,9 @@ fn parse_file(file_path: &str, show_tree: bool) {
             process::exit(1);
         }
     };
-    
+
     println!("Parsing file: {}", file_path);
-    
+
     match Grammar::parse(Rule::document, &input) {
         Ok(mut pairs) => {
             if let Some(pair) = pairs.next() {
@@ -98,4 +98,3 @@ fn display_credits() {
     println!();
     println!("Repository: https://github.com/denisonus/bbcode_parser_with_validation");
 }
-
