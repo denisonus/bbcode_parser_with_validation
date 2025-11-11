@@ -69,6 +69,42 @@ fn test_valid_nested_structure() {
     assert!(result.is_ok(), "Nested structure should parse successfully");
 }
 
+#[test]
+fn test_valid_attr_simple() {
+    let result = Grammar::parse(Rule::attr, "=value");
+    assert!(result.is_ok(), "Simple attribute should parse successfully");
+}
+
+#[test]
+fn test_valid_attr_with_url() {
+    let result = Grammar::parse(Rule::attr, "=https://example.com");
+    assert!(result.is_ok(), "Attribute with URL should parse successfully");
+}
+
+#[test]
+fn test_valid_attr_value_alphanumeric() {
+    let result = Grammar::parse(Rule::attr_value, "value123");
+    assert!(result.is_ok(), "Alphanumeric attribute value should parse successfully");
+}
+
+#[test]
+fn test_valid_attr_value_with_special_chars() {
+    let result = Grammar::parse(Rule::attr_value, "https://example.com/path?query=value");
+    assert!(result.is_ok(), "Attribute value with special chars should parse successfully");
+}
+
+#[test]
+fn test_valid_content_empty() {
+    let result = Grammar::parse(Rule::content, "");
+    assert!(result.is_ok(), "Empty content should parse successfully");
+}
+
+#[test]
+fn test_valid_content_mixed() {
+    let result = Grammar::parse(Rule::content, "Text before [b]bold[/b] text after");
+    assert!(result.is_ok(), "Content with mixed text and tags should parse successfully");
+}
+
 // Invalid syntax tests
 
 #[test]
@@ -123,6 +159,18 @@ fn test_invalid_attribute_with_brackets() {
 fn test_invalid_space_in_opening_tag() {
     let result = Grammar::parse(Rule::tag, "[ b]text[/b]");
     assert!(result.is_err(), "Space in opening tag should fail ");
+}
+
+#[test]
+fn test_invalid_attr_without_equals() {
+    let result = Grammar::parse(Rule::attr, "value");
+    assert!(result.is_err(), "Attribute without '=' should fail");
+}
+
+#[test]
+fn test_invalid_attr_value_starts_with_bracket() {
+    let result = Grammar::parse(Rule::attr_value, "[value");
+    assert!(result.is_err(), "Attribute value starting with '[' should fail");
 }
 
 // Matching tags validation
