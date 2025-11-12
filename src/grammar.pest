@@ -1,9 +1,18 @@
+WS = _{ " " | "\t" | "\n" | "\r" }
 document = { SOI ~ content ~ EOI }
-
-tag = { "[" ~ tag_name ~ attr? ~ "]" ~ content ~ "[/" ~ tag_name ~ "]" }
-tag_name = @{ ASCII_ALPHA+ }
-attr = { "=" ~ attr_value }
-attr_value = @{ (!("[" | "]") ~ ANY)+ }
-
 content = { (tag | text)* }
+
+tag = { paired_tag | self_closing_tag }
+paired_tag = { "[" ~ tag_name ~ attributes? ~ "]" ~ content ~ "[/" ~ tag_name ~ "]" }
+tag_name = @{ ASCII_ALPHA+ }
+self_closing_tag = { "[" ~ self_closing_name ~ attributes? ~ "]" }
+self_closing_name = @{ "*" | "br" | "hr" }
+
+attributes = { simple_attr | named_attrs }
+simple_attr = { "=" ~ attr_value }
+named_attrs = { named_attr+ }
+named_attr = { WS+ ~ attr_name ~ "=" ~ attr_value }
+attr_name = @{ (ASCII_ALPHA | "_")+ }
+attr_value = @{ (!("[" | "]" | WS) ~ ANY)+ }
+
 text = @{ (!"[" ~ ANY)+ }

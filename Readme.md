@@ -12,33 +12,33 @@ Parses BBCode markup language (used in forums and CMS) with validation ensuring 
 
 **Supported:**
 - **Simple tags**: `[b]bold[/b]`, `[i]italic[/i]`, `[u]underline[/u]`, etc.
-- **Tags with attributes**: `[url=https://example.com]link[/url]`, `[color=#FF0000]red text[/color]`
+- **Tags with attributes**: 
+    - simple: `[color=#FF0000]red text[/color]`
+    - named: `[img width=640 height=480]screenshot.png[/img]`
+    - self closing: `[*], [br], [hr]`
 - **Nested tags**: `[b][i]bold italic[/i][/b]`
-
-**Not Supported:**
-- **Named attributes**: `[style color=#FF00FF]Text[/style]` - not supported, only `[tagname=value]` format works
 
 ## Usage
 
 ### Running the CLI
 
 * Parse a BBCode file
-    ```bash
+    ```sh
     bbcode-parser parse <path_to_file>
     ```
 
 * Parse with parse tree output
-    ```bash
+    ```sh
     bbcode-parser parse <path_to_file> --tree
     ```
 
 * Show help information
-    ```bash
+    ```sh
     bbcode-parser help
     ```
 
 * Show credits and license
-    ```bash
+    ```sh
     bbcode-parser credits
     ```
 
